@@ -1,0 +1,12 @@
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\controller\HomeController.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\interceptor\RequestLogInterceptor.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\service\impl\DroneServiceImpl.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\util\AiAttributeGenerator.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\controller\AuthController.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\controller\DroneController.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\domain\Drone.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\mapper\DroneMapper.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\UavManagerApplication.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\config\ShiroConfig.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\config\WebMvcConfig.java
+D:\无人机（1）\src\main\java\com\cursor\uavmanager\service\DroneService.java

@@ -1,0 +1,16 @@
+# MySQL 数据源配置（启动时加 -Dspring-boot.run.profiles=mysql）
+
+spring:
+  datasource:
+    platform: mysql
+    initialization-mode: always
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://127.0.0.1:3306/uav_manager?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+      username: root   # 改成你的 MySQL 用户名
+      password: root   # 改成你的 MySQL 密码
+      initial-size: 1
+      min-idle: 1
+      max-active: 20
+      test-while-idle: true
+      validation-query: SELECT 1

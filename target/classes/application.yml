@@ -1,0 +1,31 @@
+# 旧版 uav-manager 主配置文件
+
+# Web 服务端口，浏览器访问 http://localhost:8081
+server:
+  port: 8081
+  servlet:
+    session:
+      # Session 只用 Cookie 跟踪，避免 URL 里出现 ;jsessionid=... 导致 400
+      tracking-modes: cookie
+
+# Shiro 登录相关 URL（与 ShiroConfig 配合）
+shiro:
+  loginUrl: /login      # 未登录时跳转的登录页
+  successUrl: /drones   # 登录成功默认跳转
+
+spring:
+  profiles:
+    active: sqlite      # 使用 SQLite，改为 mysql 可切换 MySQL
+  thymeleaf:
+    cache: false        # 开发时关闭模板缓存，改 HTML 立即生效
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml   # SQL 文件位置
+  type-aliases-package: com.cursor.uavmanager.domain  # 实体类包，XML 可简写类名
+  configuration:
+    map-underscore-to-camel-case: true        # 数据库 created_at → Java createdAt
+
+logging:
+  level:
+    com.cursor.uavmanager: INFO   # 本项目日志级别

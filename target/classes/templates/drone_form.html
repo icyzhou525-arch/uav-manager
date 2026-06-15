@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- 新增/编辑表单页：同一个模板，用 mode 区分 create / edit -->
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${mode}=='edit' ? '编辑无人机' : '新增无人机'"></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container" style="margin-top: 20px; max-width: 760px;">
+    <div class="clearfix">
+        <h3 class="pull-left" style="margin-top: 0;"
+            th:text="${mode}=='edit' ? '编辑无人机' : '新增无人机'"></h3>
+        <div class="pull-right">
+            <a class="btn btn-default" th:href="@{/drones}">返回列表</a>
+        </div>
+    </div>
+
+    <!--
+        th:object 绑定 Model 里的 drone 对象
+        新增：POST /drones
+        编辑：POST /drones/{id}
+        th:field 会自动生成 name 属性，提交后绑定到 @ModelAttribute("drone")
+    -->
+    <form method="post"
+          th:object="${drone}"
+          th:action="${mode}=='edit' ? @{|/drones/${drone.id}|} : @{/drones}">
+
+        <div class="form-group" th:classappend="${#fields.hasErrors('name')}? 'has-error'">
+            <label>名称（必填）</label>
+            <input id="name" class="form-control" th:field="*{name}" placeholder="例如：巡检一号">
+            <!-- 校验失败时显示 Drone 实体上 @NotBlank 的 message -->
+            <span class="help-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group" th:classappend="${#fields.hasErrors('model')}? 'has-error'">
+                    <label>型号（可空，空则 AI 生成）</label>
+                    <input id="model" class="form-control" th:field="*{model}" placeholder="例如：Mavic-3">
+                    <span class="help-block" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group" th:classappend="${#fields.hasErrors('brand')}? 'has-error'">
+                    <label>品牌（可空，空则 AI 生成）</label>
+                    <input id="brand" class="form-control" th:field="*{brand}" placeholder="例如：DJI">
+                    <span class="help-block" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group" th:classappend="${#fields.hasErrors('status')}? 'has-error'">
+            <label>状态（可空，空则 AI 生成）</label>
+            <input id="status" class="form-control" th:field="*{status}" placeholder="例如：空闲/任务中/维护中">
+            <span class="help-block" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+        </div>
+
+        <div class="form-group">
+            <button class="btn btn-primary" type="submit" th:text="${mode}=='edit' ? '保存修改' : '新增'"></button>
+            <a class="btn btn-default" th:href="@{/drones}">取消</a>
+        </div>
+    </form>
+
+    <hr>
+    <p class="text-muted" style="margin-bottom: 0;">
+        提示：从列表页点击「复制」会自动把该行数据填到本表单（前端 JS 实现，不走后端）。
+    </p>
+</div>
+
+<script>
+    // 新增页：若 localStorage 里有「复制」的数据，自动填到表单
+    (function () {
+        if (document.title.indexOf("新增") === -1) {
+            return; // 编辑页不处理
+        }
+        try {
+            var raw = localStorage.getItem("uavCopy");
+            if (!raw) return;
+            var obj = JSON.parse(raw);
+            if (obj && typeof obj === "object") {
+                if (obj.name) document.getElementById("name").value = obj.name + "-复制";
+                if (obj.model) document.getElementById("model").value = obj.model;
+                if (obj.brand) document.getElementById("brand").value = obj.brand;
+                if (obj.status) document.getElementById("status").value = obj.status;
+            }
+            localStorage.removeItem("uavCopy"); // 用完即删
+        } catch (e) {
+        }
+    })();
+</script>
+</body>
+</html>

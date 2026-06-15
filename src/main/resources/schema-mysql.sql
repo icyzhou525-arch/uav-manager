@@ -1,0 +1,11 @@
+-- MySQL 建表脚本
+
+CREATE TABLE IF NOT EXISTS uav_drone (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  model VARCHAR(100),
+  brand VARCHAR(100),
+  status VARCHAR(50),
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,16 @@
+# SQLite 数据源配置（spring.profiles.active=sqlite 时生效）
+
+spring:
+  datasource:
+    platform: sqlite
+    initialization-mode: always   # 启动时执行 schema 脚本（若有）
+    druid:
+      driver-class-name: org.sqlite.JDBC
+      url: jdbc:sqlite:./data/uav.db   # 数据库文件在项目 data 目录下
+      username:
+      password:
+      initial-size: 1
+      min-idle: 1
+      max-active: 10
+      test-while-idle: true
+      validation-query: SELECT 1

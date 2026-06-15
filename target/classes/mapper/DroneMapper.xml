@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 必须与 DroneMapper.java 的全限定名一致 -->
+<mapper namespace="com.cursor.uavmanager.mapper.DroneMapper">
+
+    <!-- 数据库列名 → Java 属性名的映射 -->
+    <resultMap id="DroneResultMap" type="com.cursor.uavmanager.domain.Drone">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="model" property="model"/>
+        <result column="brand" property="brand"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <!-- 可复用的列名列表 -->
+    <sql id="BaseColumns">
+        id, name, model, brand, status, created_at, updated_at
+    </sql>
+
+    <!-- 对应 DroneMapper.insert 方法 -->
+    <insert id="insert" parameterType="com.cursor.uavmanager.domain.Drone" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO uav_drone (name, model, brand, status, created_at, updated_at)
+        VALUES (#{name}, #{model}, #{brand}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <!-- 对应 DroneMapper.update 方法 -->
+    <update id="update" parameterType="com.cursor.uavmanager.domain.Drone">
+        UPDATE uav_drone
+        SET name = #{name},
+            model = #{model},
+            brand = #{brand},
+            status = #{status},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 对应 DroneMapper.deleteById 方法 -->
+    <delete id="deleteById">
+        DELETE FROM uav_drone WHERE id = #{id}
+    </delete>
+
+    <!-- 对应 DroneMapper.selectById 方法 -->
+    <select id="selectById" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM uav_drone
+        WHERE id = #{id}
+    </select>
+
+    <!-- 对应 DroneMapper.selectAllOrderByCreatedAtDesc：全部列表，最新在前 -->
+    <select id="selectAllOrderByCreatedAtDesc" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM uav_drone
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 对应 DroneMapper.search：多字段模糊搜索 -->
+    <select id="search" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM uav_drone
+        <where>
+            <if test="likeQ != null and likeQ != ''">
+                (name LIKE #{likeQ}
+                OR model LIKE #{likeQ}
+                OR brand LIKE #{likeQ}
+                OR status LIKE #{likeQ})
+            </if>
+        </where>
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>
